@@ -194,9 +194,12 @@ Homelab-Proxmox/
         │   ├── handlers/main.yaml
         │   ├── tasks/main.yaml
         │   └── templates/configuration.yaml.j2
-        ├── jellyfin/                  # Media server (apt repo + systemd)
+        ├── jellyfin/                  # Media server (apt repo + VA-API + Thai subtitle fonts)
+        │   ├── defaults/main.yaml
+        │   ├── files/configure_fallback_fonts.py
         │   ├── handlers/main.yaml
-        │   └── tasks/main.yaml
+        │   ├── tasks/main.yaml
+        │   └── templates/65-jellyfin-thai-fallback.conf.j2
         ├── nginx/                     # Ingress routing & virtual hosts
         │   ├── handlers/main.yaml
         │   ├── tasks/main.yaml

@@ -1,0 +1,35 @@
+---
+# Dedicated directory served by Jellyfin (/FallbackFont/Fonts) for client-side ASS rendering
+jellyfin_fallback_font_dir: /var/lib/jellyfin/fallback-fonts
+jellyfin_tlwg_font_source_dir: /usr/share/fonts/truetype/tlwg
+
+# Compact Thai+Latin font family (Regular, Bold, Oblique, BoldOblique; ~392 KB total)
+# Kept separate from /usr/share/fonts so browser SubtitlesOctopus WASM avoids downloading
+# all system Noto scripts and stays well under Jellyfin's fallback font payload limits.
+jellyfin_fallback_font_files:
+  - Waree.ttf
+  - Waree-Bold.ttf
+  - Waree-Oblique.ttf
+  - Waree-BoldOblique.ttf
+
+# Common Windows Thai subtitle font names referenced by ASS/SSA scripts for server-side
+# Fontconfig resolution during FFmpeg burn-in transcodes.
+jellyfin_thai_font_aliases:
+  - FreesiaUPC
+  - Cordia New
+  - CordiaUPC
+  - Angsana New
+  - AngsanaUPC
+  - Browallia New
+  - BrowalliaUPC
+  - DilleniaUPC
+  - EucrosiaUPC
+  - IrisUPC
+  - JasmineUPC
+  - KodchiangUPC
+  - LilyUPC
+  - Tahoma
+  - Leelawadee
+  - Leelawadee UI
+  - TH SarabunPSK
+  - TH Sarabun New
