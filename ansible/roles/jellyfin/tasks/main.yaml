@@ -91,4 +91,52 @@
     state: started
 
 # ==========================================
+# Subtitle Fonts & Fallback Rendering (Thai)
+# ==========================================
+- name: Install fontconfig and Thai subtitle font packages
+  ansible.builtin.apt:
+    name:
+      - fontconfig
+      - fonts-noto-core
+      - fonts-thai-tlwg-ttf
+    state: present
+    update_cache: yes
+    cache_valid_time: 3600
+  notify: Rebuild fontconfig cache
+
+- name: Configure fontconfig Thai subtitle font aliases
+  ansible.builtin.template:
+    src: 65-jellyfin-thai-fallback.conf.j2
+    dest: /etc/fonts/conf.d/65-jellyfin-thai-fallback.conf
+    owner: root
+    group: root
+    mode: '0644'
+  notify: Rebuild fontconfig cache
+
+- name: Ensure Jellyfin fallback fonts directory exists
+  ansible.builtin.file:
+    path: "{{ jellyfin_fallback_font_dir }}"
+    state: directory
+    owner: jellyfin
+    group: jellyfin
+    mode: '0755'
+
+- name: Populate curated Thai fallback fonts for client-side ASS rendering
+  ansible.builtin.copy:
+    src: "{{ jellyfin_tlwg_font_source_dir }}/{{ item }}"
+    dest: "{{ jellyfin_fallback_font_dir }}/{{ item }}"
+    remote_src: yes
+    owner: jellyfin
+    group: jellyfin
+    mode: '0644'
+  loop: "{{ jellyfin_fallback_font_files }}"
+  notify: Restart jellyfin service
+
+- name: Enable fallback fonts and configure FallbackFontPath in encoding.xml
+  ansible.builtin.script: "configure_fallback_fonts.py /etc/jellyfin/encoding.xml {{ jellyfin_fallback_font_dir }}"
+  register: jellyfin_fallback_font_config
+  changed_when: "'CHANGED:' in jellyfin_fallback_font_config.stdout"
+  notify: Restart jellyfin service
+
+# ==========================================
 # Memory & GC Optimization Drop-in
